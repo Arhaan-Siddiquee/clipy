@@ -108,7 +108,9 @@ pnpm tauri:dev                    # run the desktop app
 pnpm tauri:build                  # build the app bundle or installer
 ```
 
-The crates in `desktop/src-tauri/crates/` have their own `cargo test`.
+The crates in `desktop/src-tauri/crates/` have their own `cargo test`. Before
+you push, run `cargo fmt --check` and `cargo clippy --all-targets -- -D warnings`
+in each of them (add `--no-default-features` for `clipy-local-stt`).
 
 ## Plugins
 
@@ -145,9 +147,9 @@ its CLI pin. A wording-only README fix does not need a version bump.
 
 - Keep each pull request to one change. Say what it does and how you tested
   it. Screenshots or a short recording help for anything visible.
-- CI runs the package tests on Linux, the desktop tests on macOS, and a
-  compile check on Windows. Run the relevant
-  ones locally first.
+- CI runs the package tests on Linux, the desktop tests on macOS, a compile
+  check on Windows, and rustfmt and Clippy on the crates in
+  `desktop/src-tauri/crates/`. Run the relevant ones locally first.
 - Keep the privacy promise: with no model provider and on-device
   transcription, nothing leaves the machine. A change that sends data
   anywhere new needs a line in the "Where your data goes" table of the
